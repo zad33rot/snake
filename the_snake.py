@@ -30,7 +30,7 @@ APPLE_COLOR = (255, 0, 0)
 SNAKE_COLOR = (0, 255, 0)
 
 # Скорость движения змейки:
-SPEED = 20
+SPEED = 10
 
 # Настройка игрового окна:
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
@@ -74,8 +74,7 @@ class Apple(GameObject):
     def draw(self, surface):
         rect = pygame.Rect(
             (self.position[0], self.position[1]),
-            (GRID_SIZE, GRID_SIZE)
-        )
+            (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(surface, self.body_color, rect)
         pygame.draw.rect(surface, BORDER_COLOR, rect, 1)
 
@@ -178,7 +177,7 @@ def main():
     """Главный цикл игры."""
     snake = Snake()
     apple = Apple()
-
+    apple.draw(screen)
     while True:
         clock.tick(SPEED)
 
@@ -187,14 +186,15 @@ def main():
         snake.move()
 
         if snake.get_head_position() == apple.position:
+            apple.draw(screen)
             snake.length += 1
             apple.randomize_position()
 
         elif snake.get_head_position() in snake.positions[1:]:
+            apple.draw(screen)
             snake.reset()
             apple.randomize_position()
 
-        apple.draw(screen)
         snake.draw(screen)
         pygame.display.update()
 
